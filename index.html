@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Europe sailing planner</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23a80f62' d='M15 3v19H5z'/><path fill='%2310314f' d='M17 8v14h9zM4 24h24l-4 5H8z'/></svg>">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="css/app.css"></head>
+<body>
+<header><h1>Europe sailing planner</h1><div id="totals" aria-live="polite"></div>
+<div class="tools"><button data-act="undo" id="undo" disabled>Undo</button><button data-act="tab" data-key="trips" id="tripsBtn">My trips</button><details class="menu"><summary>More</summary><div><button data-act="share">Copy link</button><button data-act="export">Save plan to file</button><button data-act="import">Open plan file</button><button data-act="gpx">Export route (GPX)</button></div></details></div></header>
+<main><section id="panel"><nav role="tablist" id="tabs"></nav><div id="view" role="tabpanel" tabindex="-1"></div></section>
+<section id="mapwrap"><div id="map" aria-label="Map of ports, boats and your route"></div>
+<details id="legend"><summary>Map options <small>Planning only, not for navigation</small></summary><div><label><input type="checkbox" id="showPorts" checked> Ports</label><label><input type="checkbox" id="showAnch" checked> Anchorages</label><label><input type="checkbox" id="showBoats" checked> Boats (on the Boat tab)</label><label>Wind from <select id="windFrom"><option value="">any</option><option>N</option><option>NE</option><option>E</option><option>SE</option><option>S</option><option>SW</option><option>W</option><option>NW</option></select></label><button class="sm" data-act="customMode" id="customBtn">Add your own stop</button>
+<span class="key"><i style="background:#16834f"></i>under €40</span><span class="key"><i style="background:#c98500"></i>€40–79</span><span class="key"><i style="background:#c33c2e"></i>€80+ a night</span></div></details></section></main>
+<div id="toast" role="status"></div><input type="file" id="file" accept=".json,application/json" hidden>
+<script src="vendor/leaflet/leaflet.js"></script><script type="module" src="js/main.js"></script>
+<noscript>This planner needs JavaScript.</noscript>
+</body></html>
